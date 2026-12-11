@@ -91,23 +91,42 @@ export function MedicineResults({ medicineInfo, onScanAnother }: MedicineResults
 
       <ScrollArea className="h-[60vh]">
         <div className="space-y-4 pr-4">
-          {sections.map((section, index) => (
-            <Card key={index} className="overflow-hidden border-none shadow-md">
-              <CardHeader className={`${section.bgClass} py-3 px-4`}>
-                <CardTitle className="flex items-center gap-3 text-base font-semibold">
-                  <div className={`rounded-full bg-card p-2`}>
-                    <section.icon className={`h-5 w-5 ${section.iconClass}`} />
-                  </div>
-                  {section.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-4 bg-card">
-                <p className="text-sm text-foreground whitespace-pre-line leading-relaxed">
-                  {section.content}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
+          {sections.map((section, index) => {
+            const pharmacist =
+              index % 2 === 0
+                ? { name: "Sana", image: "/sana.jpg" }
+                : { name: "Sohail", image: "/sohail.jpg" };
+
+            return (
+              <div key={index} className="flex items-start gap-3">
+                <div className="flex shrink-0 flex-col items-center gap-1 pt-1">
+                  <img
+                    src={pharmacist.image}
+                    alt={`${pharmacist.name} - Pharmacist`}
+                    className="h-12 w-12 rounded-full border-2 border-primary/20 object-cover object-top shadow-sm"
+                  />
+                  <span className="text-[11px] font-semibold text-muted-foreground">
+                    {pharmacist.name}
+                  </span>
+                </div>
+                <Card className="flex-1 overflow-hidden border-none shadow-md">
+                  <CardHeader className={`${section.bgClass} py-3 px-4`}>
+                    <CardTitle className="flex items-center gap-3 text-base font-semibold">
+                      <div className="rounded-full bg-card p-2">
+                        <section.icon className={`h-5 w-5 ${section.iconClass}`} />
+                      </div>
+                      <span>{section.title}</span>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-4 bg-card">
+                    <p className="text-sm text-foreground whitespace-pre-line leading-relaxed">
+                      {section.content}
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+            );
+          })}
         </div>
       </ScrollArea>
 

@@ -58,25 +58,25 @@ const Index = () => {
             </div>
 
             {/* Virtual Pharmacy Team */}
-            <div className="flex flex-col gap-2.5">
-              <div className="flex items-center gap-3 overflow-hidden rounded-xl border border-border bg-card p-2 shadow-sm">
+            <div className="flex flex-col gap-3">
+              <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
                 <img
                   src="/sana.jpg"
                   alt="Sana - Pharmacist"
-                  className="h-16 w-24 shrink-0 rounded-lg object-cover object-top"
+                  className="h-32 w-full object-cover object-top"
                 />
-                <div>
+                <div className="px-3 py-2 text-center">
                   <p className="text-sm font-semibold text-foreground">Sana</p>
                   <p className="text-xs text-muted-foreground">Medicine Guide</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 overflow-hidden rounded-xl border border-border bg-card p-2 shadow-sm">
+              <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
                 <img
                   src="/sohail.jpg"
                   alt="Sohail - Pharmacist"
-                  className="h-16 w-24 shrink-0 rounded-lg object-cover object-top"
+                  className="h-32 w-full object-cover object-top"
                 />
-                <div>
+                <div className="px-3 py-2 text-center">
                   <p className="text-sm font-semibold text-foreground">Sohail</p>
                   <p className="text-xs text-muted-foreground">Rx Specialist</p>
                 </div>
