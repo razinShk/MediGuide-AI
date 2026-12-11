@@ -1,4 +1,4 @@
-import { Pill } from "lucide-react";
+import { Pill, History, Trash2, ChevronRight } from "lucide-react";
 import { ImageUploader } from "@/components/MedicineScanner/ImageUploader";
 import { MedicineResults } from "@/components/MedicineScanner/MedicineResults";
 import { LoadingState } from "@/components/MedicineScanner/LoadingState";
@@ -8,7 +8,15 @@ import { useMedicineAnalysis } from "@/hooks/useMedicineAnalysis";
 import { useState } from "react";
 
 const Index = () => {
-  const { isAnalyzing, medicineInfo, analyzeMedicine, reset } = useMedicineAnalysis();
+  const {
+    isAnalyzing,
+    medicineInfo,
+    recentAnalyses,
+    analyzeMedicine,
+    selectRecentAnalysis,
+    clearRecentAnalyses,
+    reset,
+  } = useMedicineAnalysis();
   const [selectedLanguage, setSelectedLanguage] = useState("English");
 
   const handleImageCapture = (base64Image: string) => {
@@ -98,6 +106,47 @@ const Index = () => {
 
             {/* Quick Tips */}
             <QuickTips />
+
+            {/* Recent Analyses */}
+            {recentAnalyses.length > 0 && (
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <History className="h-4 w-4 text-primary" />
+                    <span>Recent Analyses</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={clearRecentAnalyses}
+                    className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-destructive transition-colors"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Clear
+                  </button>
+                </div>
+                <div className="space-y-2">
+                  {recentAnalyses.map((entry) => (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      onClick={() => selectRecentAnalysis(entry)}
+                      className="w-full flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-3 text-left shadow-sm hover:border-primary/40 hover:bg-accent/30 transition-colors"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-foreground">
+                          {entry.medicineInfo.name}
+                        </p>
+                        <p className="truncate text-xs text-muted-foreground">
+                          {entry.medicineInfo.type} • {entry.language} •{" "}
+                          {new Date(entry.timestamp).toLocaleDateString()}
+                        </p>
+                      </div>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </main>

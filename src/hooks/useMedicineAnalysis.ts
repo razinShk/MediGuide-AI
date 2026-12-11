@@ -13,10 +13,34 @@ export interface MedicineInfo {
   warnings: string;
 }
 
+export interface RecentAnalysis {
+  id: string;
+  timestamp: string;
+  language: string;
+  medicineInfo: MedicineInfo;
+}
+
+const STORAGE_KEY = "mediguide_recent_analyses";
+const MAX_RECENT_ANALYSES = 10;
+
+function loadRecentAnalyses(): RecentAnalysis[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 export function useMedicineAnalysis() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [medicineInfo, setMedicineInfo] = useState<MedicineInfo | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [recentAnalyses, setRecentAnalyses] = useState<RecentAnalysis[]>(() =>
+    loadRecentAnalyses()
+  );
 
   const analyzeMedicine = async (base64Image: string, language: string = "English") => {
     setIsAnalyzing(true);
@@ -212,6 +236,23 @@ If you cannot identify the medicine with certainty, provide your best assessment
       };
 
       setMedicineInfo(normalizedInfo);
+
+      const newEntry: RecentAnalysis = {
+        id: `${Date.now()}`,
+        timestamp: new Date().toISOString(),
+        language,
+        medicineInfo: normalizedInfo,
+      };
+      setRecentAnalyses((prev) => {
+        const updated = [newEntry, ...prev].slice(0, MAX_RECENT_ANALYSES);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+        } catch {
+          // ignore storage quota errors
+        }
+        return updated;
+      });
+
       toast({
         title: "Analysis Complete!",
         description: `Successfully identified: ${normalizedInfo.name}`,
@@ -235,11 +276,28 @@ If you cannot identify the medicine with certainty, provide your best assessment
     setError(null);
   };
 
+  const selectRecentAnalysis = (entry: RecentAnalysis) => {
+    setError(null);
+    setMedicineInfo(entry.medicineInfo);
+  };
+
+  const clearRecentAnalyses = () => {
+    setRecentAnalyses([]);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
   return {
     isAnalyzing,
     medicineInfo,
     error,
+    recentAnalyses,
     analyzeMedicine,
+    selectRecentAnalysis,
+    clearRecentAnalyses,
     reset,
   };
 }
