@@ -55,14 +55,17 @@ const Index = () => {
           <LoadingState />
         ) : (
           <div className="space-y-6">
-            {/* Welcome Section */}
-            <div className="text-center space-y-2">
-              <h2 className="text-2xl font-bold text-foreground">
-                Scan Your Medicine
-              </h2>
-              <p className="text-muted-foreground">
-                Take a photo or upload an image of your medicine to get detailed information
-              </p>
+            {/* Language Selection & Image Uploader */}
+            <div className="space-y-4">
+              <LanguageSelector
+                selectedLanguage={selectedLanguage}
+                onLanguageChange={setSelectedLanguage}
+                disabled={isAnalyzing}
+              />
+              <ImageUploader
+                onImageCapture={handleImageCapture}
+                isAnalyzing={isAnalyzing}
+              />
             </div>
 
             {/* Virtual Pharmacy Team */}
@@ -89,19 +92,6 @@ const Index = () => {
                   <p className="text-xs text-muted-foreground">Rx Specialist</p>
                 </div>
               </div>
-            </div>
-
-            {/* Language Selection & Image Uploader */}
-            <div className="space-y-4">
-              <LanguageSelector
-                selectedLanguage={selectedLanguage}
-                onLanguageChange={setSelectedLanguage}
-                disabled={isAnalyzing}
-              />
-              <ImageUploader
-                onImageCapture={handleImageCapture}
-                isAnalyzing={isAnalyzing}
-              />
             </div>
 
             {/* Quick Tips */}
