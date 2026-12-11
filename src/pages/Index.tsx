@@ -57,6 +57,32 @@ const Index = () => {
               </p>
             </div>
 
+            {/* Virtual Pharmacy Team */}
+            <div className="flex flex-col gap-2.5">
+              <div className="flex items-center gap-3 overflow-hidden rounded-xl border border-border bg-card p-2 shadow-sm">
+                <img
+                  src="/sana.jpg"
+                  alt="Sana - Pharmacist"
+                  className="h-16 w-24 shrink-0 rounded-lg object-cover object-top"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Sana</p>
+                  <p className="text-xs text-muted-foreground">Medicine Guide</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 overflow-hidden rounded-xl border border-border bg-card p-2 shadow-sm">
+                <img
+                  src="/sohail.jpg"
+                  alt="Sohail - Pharmacist"
+                  className="h-16 w-24 shrink-0 rounded-lg object-cover object-top"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Sohail</p>
+                  <p className="text-xs text-muted-foreground">Rx Specialist</p>
+                </div>
+              </div>
+            </div>
+
             {/* Language Selection & Image Uploader */}
             <div className="space-y-4">
               <LanguageSelector
@@ -72,37 +98,6 @@ const Index = () => {
 
             {/* Quick Tips */}
             <QuickTips />
-
-            {/* Meet the Creators */}
-            <div className="space-y-2.5 pt-2">
-              <p className="text-center text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Your Virtual Pharmacy Team
-              </p>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-                  <img
-                    src="/sana.jpg"
-                    alt="Sana - Pharmacist"
-                    className="h-32 w-full object-cover object-top"
-                  />
-                  <div className="px-3 py-2 text-center">
-                    <p className="text-sm font-semibold text-foreground">Sana</p>
-                    <p className="text-xs text-muted-foreground">Medicine Guide</p>
-                  </div>
-                </div>
-                <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-                  <img
-                    src="/sohail.jpg"
-                    alt="Sohail - Pharmacist"
-                    className="h-32 w-full object-cover object-top"
-                  />
-                  <div className="px-3 py-2 text-center">
-                    <p className="text-sm font-semibold text-foreground">Sohail</p>
-                    <p className="text-xs text-muted-foreground">Rx Specialist</p>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         )}
       </main>
