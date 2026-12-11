@@ -76,15 +76,15 @@ IMPORTANT: Respond ONLY with a valid JSON object in this exact format, with no e
 If you cannot identify the medicine with certainty, provide your best assessment based on what is visible, and clearly state precautions in the warnings field. All values must be in ${language}.`;
 
     try {
-      console.log(`Calling Replicate google/gemini-2.5-flash for medicine analysis in ${language}...`);
+      console.log(`Calling Replicate openai/gpt-4.1-mini for medicine analysis in ${language}...`);
 
       const requestBody = {
         input: {
           prompt,
-          system_instruction: "You are an expert pharmacist and medical assistant. You analyze medicine packaging, tablets, capsules, labels, and prescriptions accurately and provide information strictly in valid JSON format in the requested language.",
-          images: [formattedImage],
+          system_prompt: "You are an expert pharmacist and medical assistant. You analyze medicine packaging, tablets, capsules, labels, and prescriptions accurately and provide information strictly in valid JSON format in the requested language.",
+          image_input: [formattedImage],
           temperature: 0.2,
-          max_output_tokens: 4096,
+          max_completion_tokens: 4096,
         },
       };
 
@@ -97,7 +97,7 @@ If you cannot identify the medicine with certainty, provide your best assessment
       }
 
       // Always route through /api/replicate to avoid CORS restrictions in browsers
-      const endpoint = "/api/replicate/v1/models/google/gemini-2.5-flash/predictions";
+      const endpoint = "/api/replicate/v1/models/openai/gpt-4.1-mini/predictions";
       let response = await fetch(endpoint, {
         method: "POST",
         headers: requestHeaders,
@@ -170,11 +170,11 @@ If you cannot identify the medicine with certainty, provide your best assessment
       // Extract output text
       const output = prediction.output;
       if (!output) {
-        throw new Error("No output received from Gemini 2.5 Flash model.");
+        throw new Error("No output received from the AI model.");
       }
 
       const rawContent = Array.isArray(output) ? output.join("") : String(output);
-      console.log("Raw output from Gemini 2.5 Flash:", rawContent);
+      console.log("Raw output from openai/gpt-4.1-mini:", rawContent);
 
       // Clean markdown code blocks if any
       const cleanedContent = rawContent
@@ -194,7 +194,7 @@ If you cannot identify the medicine with certainty, provide your best assessment
           parsedInfo = JSON.parse(cleanedContent);
         }
       } catch (parseError) {
-        console.error("Failed to parse Gemini response as JSON:", rawContent, parseError);
+        console.error("Failed to parse AI response as JSON:", rawContent, parseError);
         throw new Error("Could not parse medicine information from the AI response.");
       }
 

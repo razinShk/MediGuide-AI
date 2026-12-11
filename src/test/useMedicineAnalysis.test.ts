@@ -15,7 +15,7 @@ describe("useMedicineAnalysis", () => {
     expect(result.current.error).toBeNull();
   });
 
-  it("handles successful analysis via Replicate Gemini 2.5 Flash response", async () => {
+  it("handles successful analysis via Replicate openai/gpt-4.1-mini response", async () => {
     const mockOutput = [
       JSON.stringify({
         name: "Amoxicillin 500mg",
